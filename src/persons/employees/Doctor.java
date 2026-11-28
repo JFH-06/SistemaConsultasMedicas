@@ -9,7 +9,7 @@ public class Doctor extends Employee{
     private boolean availability;
     private Set<String> traetedPatientIds;
 
-    public Doctor(String id, String name, String phone, String role, String speciality){
+    public Doctor(String id, String name, String phone, String speciality){
         super(id, name, phone, "Oftalmologo");
         this.speciality = speciality;
         this.availability = true;

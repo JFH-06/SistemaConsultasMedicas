@@ -17,6 +17,8 @@ public class ClinicManager {
     private Stack<MedicalVisit> recentVisits;
     private Map<String, Appointment> appointmentsById;
     private List<Appointment> allAppointments;
+    private int nextPatientNumber = 101;
+    private int nextAppointmentNumber = 101;
 
 
     public ClinicManager(){
@@ -264,6 +266,38 @@ public class ClinicManager {
         doctor.setAvailability(true);
         System.out.println("Visita médica registrada exitosamente:\n  " + visit);
         return true;
+    }
+
+    //id automatico
+    public String generatePatientId() {
+        while (patientsById.containsKey("P-" + nextPatientNumber)) {
+            nextPatientNumber++;
+        }
+        return "P-" + (nextPatientNumber++);
+    }
+
+    public String generateAppointmentId() {
+        while (appointmentsById.containsKey("C-" + nextAppointmentNumber)) {
+            nextAppointmentNumber++;
+        }
+        return "C-" + (nextAppointmentNumber++);
+    }
+
+    //dashboard doctores
+    public void printDoctorsDashboard() {
+        System.out.println("\n+-------------------------------------------------------------------------+");
+        System.out.println("| ESTADO DE MÉDICOS EN CLÍNICA (DASHBOARD)                                |");
+        System.out.println("+-------------------------------------------------------------------------+");
+        if (doctors.isEmpty()) {
+            System.out.println("|  No hay médicos registrados en el sistema.                              |");
+        } else {
+            for (Doctor doc : doctors) {
+                String estado = doc.isAvailable() ? "DISPONIBLE" : "OCUPADO";
+                System.out.printf("|  %-5s | Dr. %-18s | %-23s | %-10s |%n",
+                        doc.getId(), doc.getName(), doc.getSpeciality(), estado);
+            }
+        }
+        System.out.println("+-------------------------------------------------------------------------+");
     }
 }
 

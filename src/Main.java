@@ -15,6 +15,7 @@ public class Main {
 
         int option = -1;
         while (option != 0) {
+            clinic.printDoctorsDashboard();
             printMenu();
             System.out.print("Seleccione una opción: ");
             String input = sc.nextLine().trim();
@@ -27,9 +28,8 @@ public class Main {
             }
 
             switch (option) {
-                case 1: // Registrar nuevo paciente
-                    System.out.print("ID del paciente (ej. P-104): ");
-                    String pId = sc.nextLine().trim();
+                case 1: // Registrar nuevo paciente (ID automático)
+                    String pId = clinic.generatePatientId();
                     System.out.print("Nombre completo: ");
                     String pName = sc.nextLine().trim();
                     System.out.print("Teléfono: ");
@@ -60,9 +60,8 @@ public class Main {
                     }
                     break;
 
-                case 3: // Concertar una cita
-                    System.out.print("ID de la cita (ej. C-103): ");
-                    String appId = sc.nextLine().trim();
+                case 3: // Concertar una cita (ID automático)
+                    String appId = clinic.generateAppointmentId();
                     System.out.print("ID del paciente: ");
                     String appPatId = sc.nextLine().trim();
                     System.out.print("ID del médico: ");
@@ -169,7 +168,7 @@ public class Main {
         System.out.println("=======================================================");
         System.out.println("  1. Registrar nuevo paciente");
         System.out.println("  2. Registrar nuevo empleado (Médico/Enfermero/Secretario)");
-        System.out.println("  3. Concertar una cita");
+        System.out.println("  3. Hacer una cita");
         System.out.println("  4. Cancelar una cita");
         System.out.println("  5. Buscar paciente o empleado por ID");
         System.out.println("  6. Añadir paciente a la fila de espera (FIFO)");
@@ -199,17 +198,20 @@ public class Main {
         clinic.registerEmployee(new Secretary("S-01", "Luis Méndez", "787-555-0301"));
 
         // Pacientes iniciales
-        clinic.registerPatient(new Patient("P-101", "Ana Torres", "787-555-1001"));
-        clinic.registerPatient(new Patient("P-102", "Pedro Santos", "787-555-1002"));
-        clinic.registerPatient(new Patient("P-103", "Camila Ramos", "787-555-1003"));
+       String p1 = clinic.generatePatientId(); // P-101
+        String p2 = clinic.generatePatientId(); // P-102
+        String p3 = clinic.generatePatientId(); // P-103
+        clinic.registerPatient(new Patient(p1, "Ana Torres", "787-555-1001"));
+        clinic.registerPatient(new Patient(p2, "Pedro Santos", "787-555-1002"));
+        clinic.registerPatient(new Patient(p3, "Camila Ramos", "787-555-1003"));
 
         // Citas iniciales para hoy
-        clinic.scheduleAppointment("C-101", "P-101", "D-01", "2026-11-27", "09:00 AM");
-        clinic.scheduleAppointment("C-102", "P-102", "D-04", "2026-11-27", "10:30 AM");
+        clinic.scheduleAppointment(clinic.generateAppointmentId(), p1, "D-01", "2026-11-27", "09:00 AM");
+        clinic.scheduleAppointment(clinic.generateAppointmentId(), p2, "D-04", "2026-11-27", "10:30 AM");
 
         // Pacientes en sala de espera
-        clinic.addToWaitingQueue("P-101");
-        clinic.addToWaitingQueue("P-102");
+        clinic.addToWaitingQueue(p1);
+        clinic.addToWaitingQueue(p2);
         System.out.println("Datos cargados exitosamente.\n");
     }
 }

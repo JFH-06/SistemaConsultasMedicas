@@ -62,9 +62,7 @@ public class Main {
 
                 case 3: // Concertar una cita (ID automático)
                     String appId = clinic.generateAppointmentId();
-                    System.out.print("ID del paciente: ");
                     String appPatId = readId(sc, "ID del paciente: ");
-                    System.out.print("ID del médico: ");
                     String appDocId = readId(sc, "ID del médico: ");
                     System.out.print("Fecha (YYYY-MM-DD, ej. 2026-11-27): ");
                     String date = sc.nextLine().trim();
@@ -74,7 +72,6 @@ public class Main {
                     break;
 
                 case 4: // Cancelar una cita
-                    System.out.print("ID de la cita a cancelar: ");
                     String cancelId = readId(sc, "ID de la cita a cancelar: ");
                     clinic.cancelAppointment(cancelId);
                     break;
@@ -82,7 +79,6 @@ public class Main {
                 case 5: // Buscar paciente o empleado por ID
                     System.out.print("Buscar (1 = Paciente, 2 = Empleado): ");
                     String searchType = sc.nextLine().trim();
-                    System.out.print("Ingrese ID: ");
                     String searchId = readId(sc, "Ingrese ID: ");
                     if ("1".equals(searchType)) {
                         Patient foundPat = clinic.findPatientById(searchId);
@@ -94,13 +90,11 @@ public class Main {
                     break;
 
                 case 6: // Añadir paciente a la fila de espera (FIFO)
-                    System.out.print("ID del paciente para entrar en espera: ");
                     String waitId = readId(sc, "ID del paciente para entrar en espera: ");
                     clinic.addToWaitingQueue(waitId);
                     break;
 
                 case 7: // Asignar siguiente paciente en espera a un médico (y tomar signos vitales)
-                    System.out.print("ID del médico disponible: ");
                     String assignDocId = readId(sc, "ID del médico disponible: ");
                     System.out.print("Signos vitales tomados por enfermería (ej. PA 120/80, Agudeza 20/40): ");
                     String vitals = sc.nextLine().trim();
@@ -108,7 +102,6 @@ public class Main {
                     break;
 
                 case 8: // Registrar visita médica (finaliza consulta)
-                    System.out.print("ID del médico que finaliza la consulta: ");
                     String finishDocId = readId(sc, "ID del médico que finaliza la consulta: ");
                     System.out.print("Diagnóstico y tratamiento: ");
                     String diagnosis = sc.nextLine().trim();
@@ -116,7 +109,6 @@ public class Main {
                     break;
 
                 case 9: // Mostrar historia clínica del paciente
-                    System.out.print("ID del paciente: ");
                     String histId = readId(sc, "ID del paciente: ");
                     clinic.showPatientHistory(histId);
                     break;
@@ -146,7 +138,6 @@ public class Main {
                     break;
 
                 case 15: // Eliminar un médico
-                    System.out.print("ID del médico a eliminar: ");
                     String remDocId = readId(sc, "ID del médico a eliminar: ");
                     clinic.removeDoctor(remDocId);
                     break;
